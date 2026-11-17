@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.mid binary
+*.wav binary
+*.flac binary
+*.mp3 binary
+*.ps1 text eol=crlf

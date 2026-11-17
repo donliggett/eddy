@@ -1,0 +1,21 @@
+{
+  "name": "eddy",
+  "version": "0.1.0",
+  "description": "An MCP server that lets any AI agent score your day: mood controls in, a generative soundscape out.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "eddy": "bin/eddy.js"
+  },
+  "scripts": {
+    "start": "node bin/eddy.js start",
+    "desktop": "node bin/eddy.js desktop",
+    "mcp": "node bin/eddy.js mcp",
+    "demo": "node bin/eddy.js demo",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "AGPL-3.0-or-later"
+}

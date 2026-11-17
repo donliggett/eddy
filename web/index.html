@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1317">
+  <title>Eddy</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 class="wordmark">eddy</h1>
+    <p class="status" id="status" role="status">Connecting…</p>
+  </header>
+
+  <main>
+    <section class="now" aria-label="Now playing">
+      <canvas id="swirl" width="640" height="360" aria-hidden="true"></canvas>
+      <div class="now-text">
+        <h2 id="mode-name">—</h2>
+        <p id="mode-feel" class="feel"></p>
+        <p class="transport">
+          <span class="beats" id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span id="transport-text">Not started</span>
+        </p>
+        <p class="landing" id="landing"></p>
+      </div>
+      <div class="actions">
+        <button id="start" class="primary">Start listening</button>
+        <button id="playstop" hidden>Stop</button>
+        <button id="duck" hidden title="Drop the level for eight seconds">Duck</button>
+      </div>
+      <p class="notice" id="notice" hidden></p>
+    </section>
+
+    <section aria-labelledby="modes-title">
+      <h3 id="modes-title">Modes</h3>
+      <div class="chips" id="modes" role="group" aria-label="Modes"></div>
+      <p class="hint starter" id="presets-hint" hidden>Add a starter mode:</p>
+      <div class="chips small" id="presets"></div>
+    </section>
+
+    <section aria-labelledby="mood-title">
+      <div class="row-title">
+        <h3 id="mood-title">Mood</h3>
+        <p class="hint">The handle is where it is heading. The fill is what you hear. Changes start on the next bar line.</p>
+      </div>
+      <div id="faders" class="faders"></div>
+      <div class="chips small" id="mode-tools"></div>
+    </section>
+
+    <section aria-labelledby="respect-title" class="two">
+      <div>
+        <h3 id="respect-title">Hold</h3>
+        <p class="hint" id="hold-text">Stops agents and passive mode from changing anything for a while. You still can.</p>
+        <div class="chips small" id="hold-tools"></div>
+      </div>
+      <div>
+        <h3>Passive mode</h3>
+        <p class="hint" id="passive-text">Eddy picks the mode itself from context signals.</p>
+        <div class="chips small">
+          <button id="passive" role="switch" aria-checked="false">Off</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="moments-title" class="two">
+      <div>
+        <h3 id="moments-title">Moments</h3>
+        <p class="hint">What an agent or a coding tool sends when something happens.</p>
+        <div class="chips small" id="moments"></div>
+      </div>
+      <div>
+        <h3>Feedback</h3>
+        <p class="hint">Adjusts now and leans this mode that way next time.</p>
+        <div class="chips small" id="feedback"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="library-title">
+      <div class="row-title">
+        <h3 id="library-title">Sound source</h3>
+        <p class="hint">What this mode plays through. Save the mode to make a choice stick.</p>
+      </div>
+      <div id="library" class="sources"></div>
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Add audio or MIDI">
+        <strong>Add your own</strong>
+        <span>Drop a folder of stems (WAV, FLAC, MP3) or a MIDI file for an adaptive score, or one audio file for a long-form bed. Or click to choose files.</span>
+        <span id="drop-status" class="drop-status"></span>
+        <input id="file-input" type="file" multiple accept=".wav,.flac,.mp3,.mid,.midi" hidden>
+      </div>
+    </section>
+
+    <section aria-labelledby="privacy-title">
+      <div class="row-title">
+        <h3 id="privacy-title">What Eddy knows</h3>
+        <p class="hint">Signals, not content. It can know that you are typing, never what you type. This is everything it has right now.</p>
+      </div>
+      <table class="signals" id="signals"><tbody></tbody></table>
+      <p class="hint">Tell it yourself:</p>
+      <div class="chips small" id="tell"></div>
+      <div id="sensors" class="sensors"></div>
+    </section>
+
+    <section aria-labelledby="agent-title">
+      <div class="row-title">
+        <h3 id="agent-title">Connect an agent</h3>
+        <p class="hint">Any agent that speaks MCP can steer this.</p>
+      </div>
+      <div id="agent" class="agent"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="foot"></p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
